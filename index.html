@@ -165,6 +165,8 @@ body.g2 .txt blockquote small{opacity:.85}
 .t2 h2 .my{font-family:"General Sans";font-style:normal;font-size:.42em;letter-spacing:0;margin-right:.18em}
 .t2 .c{display:inline-block;will-change:transform,filter,opacity}
 .txt{position:absolute;left:7vw;top:calc(23vh + clamp(54px,6.2vw,118px) * 1.25);width:min(30vw,440px)}   /* une seule colonne de texte pour toutes les scènes */
+.txt p,.info p,.credits dd,.hh p{text-wrap:pretty}
+.txt blockquote,.info .dt{text-wrap:balance}
 .txt p{margin:0;font-size:clamp(16px,1.12vw,21px);line-height:1.6;font-weight:300}
 .txt small{display:block;margin-top:18px;font-size:13px;line-height:1.45;opacity:.6;text-wrap:balance}
 .txt .w{display:inline-block}
@@ -272,8 +274,8 @@ body.g2 .txt blockquote small{opacity:.85}
 <div class="load" id="load" aria-live="polite">
   <div class="lg" id="lg" role="img" aria-label="Philharmonie de Paris, chargement"></div>
   <p class="ldesc">Hassan Hajjaj<br><span class="bo it">My Rock Stars</span></p>
-  <button class="enter" id="enter"><b>Entrer</b><span>avec le son</span></button>
-  <p class="foot">Vous êtes sur le site de la Philharmonie de Paris · projet étudiant LISAA</p>
+  <button class="enter" id="enter"><b>Entrer</b><span>avec le son</span></button>
+  <p class="foot">Vous êtes sur le site de la Philharmonie de Paris · projet étudiant LISAA</p>
 </div>
 
 <div class="ui">
@@ -310,7 +312,7 @@ body.g2 .txt blockquote small{opacity:.85}
 <div class="sweep" id="sweep" aria-hidden="true"></div>
 <div class="mat m2" id="m2" aria-hidden="true"></div><div class="mat m3" id="m3" aria-hidden="true"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
-<div class="hh" id="hh"><b>Hassan Hajjaj</b><p>Photographe, styliste et plasticien</p><small>Hassan Hajjaj © Jenny Fremont</small></div>
+<div class="hh" id="hh"><b>Hassan Hajjaj</b><p>Photographe, styliste et plasticien</p><small>Hassan Hajjaj © Jenny Fremont</small></div>
 <div class="stage" id="stage">
   <div class="t2" id="t2" aria-hidden="true">
     <h2 class="l0"><span class="my">my</span>Rock Stars</h2>
@@ -322,43 +324,43 @@ body.g2 .txt blockquote small{opacity:.85}
   </div>
   <div class="txt">
     <div class="tb c1" id="tA">
-      <h3 class="sr">Hassan Hajjaj, de Larache à Londres</h3>
-      <p>Après une enfance dans la ville marocaine de Larache, Hassan Hajjaj grandit à Londres dans les années 1980, au cœur d’un bouillonnement contestataire et multiculturel rythmé par le reggae, le dub et le hip-hop. De cette culture du collage et du remix, il tire une pratique décomplexée de la mode, du design et de la photographie, à laquelle il s’initie en autodidacte.</p>
-      <small>De Larache à Londres · Musée de la musique, Philharmonie de Paris</small>
+      <h3 class="sr">Hassan Hajjaj, de Larache à Londres</h3>
+      <p>Après une enfance dans la ville marocaine de Larache, Hassan Hajjaj grandit à Londres dans les années 1980, au cœur d’un bouillonnement contestataire et multiculturel rythmé par le reggae, le dub et le hip-hop. De cette culture du collage et du remix, il tire une pratique décomplexée de la mode, du design et de la photographie, à laquelle il s’initie en autodidacte.</p>
+      <small>De Larache à Londres · Musée de la musique, Philharmonie de Paris</small>
     </div>
     <div class="tb c2" id="tB">
-      <h3 class="sr">Andy Wahlou, sa démarche</h3>
-      <p>Surnommé « Andy Wahlou » par son ami Rachid Taha, en hommage à Andy Warhol, dans un jeu avec le mot d’origine tamazight <i>walou</i> (rien du tout), Hassan Hajjaj brouille les clichés dans un télescopage entre culture africaine de la récupération et culture pop du détournement des objets de la société de consommation.</p>
-      <blockquote>« Hassan est très attaché à la récupération comme principe de vie : rien ne doit être gâché. »<small>Marion Challier et Inès Geoffroy, commissaires de l’exposition</small></blockquote>
+      <h3 class="sr">Andy Wahlou, sa démarche</h3>
+      <p>Surnommé « Andy Wahlou » par son ami Rachid Taha, en hommage à Andy Warhol, dans un jeu avec le mot d’origine tamazight <i>walou</i> (rien du tout), Hassan Hajjaj brouille les clichés dans un télescopage entre culture africaine de la récupération et culture pop du détournement des objets de la société de consommation.</p>
+      <blockquote>« Hassan est très attaché à la récupération comme principe de vie : rien ne doit être gâché. »<small>Marion Challier et Inès Geoffroy, commissaires de l’exposition</small></blockquote>
     </div>
     <div class="tb pz c1" id="p0">
-      <h3>Le décor</h3>
-      <p>« À la manière des photographes maliens Malick Sidibé et Seydou Keïta, il fait poser ses amis, qu’il a parfois pris soin d’habiller, devant des décors colorés. »</p>
+      <h3>Le décor</h3>
+      <p>« À la manière des photographes maliens Malick Sidibé et Seydou Keïta, il fait poser ses amis, qu’il a parfois pris soin d’habiller, devant des décors colorés. »</p>
       <small><b>Lynette Yiadom Boakye, 2017</b>série My Rockstars © Hassan Hajjaj</small>
     </div>
     <div class="tb pz c2" id="p1">
-      <h3>La tenue</h3>
-      <p>« Hassan Hajjaj a mis au point un véritable protocole dans la préparation de ses “Rock Stars” : lunettes, chaussettes, chapeaux, accessoires, mais aussi vêtements faits sur mesure. »</p>
+      <h3>La tenue</h3>
+      <p>« Hassan Hajjaj a mis au point un véritable protocole dans la préparation de ses “Rock Stars” : lunettes, chaussettes, chapeaux, accessoires, mais aussi vêtements faits sur mesure. »</p>
       <small><b>Bumi Sittin’, 2013</b>série My Rockstars © Hassan Hajjaj</small>
     </div>
     <div class="tb pz c1" id="p2">
-      <h3>La séance</h3>
-      <p>« Les séances photos, souvent prises en lumière naturelle, sont généralement accompagnées de véritables concerts de musique, telle une séance rituelle festive. »</p>
-      <small><b>Atlantic Johnson, 2023</b>© Hassan Hajjaj, courtesy Atlantic Johnson, Vigo Gallery et Hassan Hajjaj Studio</small>
+      <h3>La séance</h3>
+      <p>« Les séances photos, souvent prises en lumière naturelle, sont généralement accompagnées de véritables concerts de musique, telle une séance rituelle festive. »</p>
+      <small><b>Atlantic Johnson, 2023</b>© Hassan Hajjaj, courtesy Atlantic Johnson, Vigo Gallery et Hassan Hajjaj Studio</small>
     </div>
     <div class="tb pz c2" id="p3">
-      <h3>Le cadre</h3>
-      <p>« La construction du cadre de ses photographies est un jeu avec les éléments architecturaux traditionnels, notamment le moucharabieh. »</p>
-      <small><b>Buck Betty, 2025</b>© Hassan Hajjaj, courtesy Buck Betty, Vigo Gallery et Hassan Hajjaj Studio</small>
+      <h3>Le cadre</h3>
+      <p>« La construction du cadre de ses photographies est un jeu avec les éléments architecturaux traditionnels, notamment le moucharabieh. »</p>
+      <small><b>Buck Betty, 2025</b>© Hassan Hajjaj, courtesy Buck Betty, Vigo Gallery et Hassan Hajjaj Studio</small>
     </div>
     <div class="tb ac" id="tC">
-      <h3 class="sr">Acid Arab, la création sonore de l’exposition</h3>
-      <p>Précurseur de l’électro orientale en France, le groupe Acid Arab conçoit une musique inédite pour accompagner l’exposition et en prolonger l’énergie. Mêlant rythmes ancestraux, pulsations techno, énergie punk, disco et rap, leur création sonore célèbre les héritages musicaux d’Afrique du Nord et du Moyen-Orient.</p>
-      <small>Création musicale · Musée de la musique, Philharmonie de Paris</small>
+      <h3 class="sr">Acid Arab, la création sonore de l’exposition</h3>
+      <p>Précurseur de l’électro orientale en France, le groupe Acid Arab conçoit une musique inédite pour accompagner l’exposition et en prolonger l’énergie. Mêlant rythmes ancestraux, pulsations techno, énergie punk, disco et rap, leur création sonore célèbre les héritages musicaux d’Afrique du Nord et du Moyen-Orient.</p>
+      <small>Création musicale · Musée de la musique, Philharmonie de Paris</small>
     </div>
     <div class="tb ip" id="tD">
-      <h3 class="sr">Ta place : le photocall de l’exposition</h3>
-      <blockquote>« Se photographier à l’aide de lunettes, de chapeaux et de chaussettes […] pour s’amuser avec son image et pourquoi pas devenir une rock star. »<small>Le photocall de l’exposition, par Marion Challier et Inès Geoffroy, commissaires</small></blockquote>
+      <h3 class="sr">Ta place : le photocall de l’exposition</h3>
+      <blockquote>« Se photographier à l’aide de lunettes, de chapeaux et de chaussettes […] pour s’amuser avec son image et pourquoi pas devenir une rock star. »<small>Le photocall de l’exposition, par Marion Challier et Inès Geoffroy, commissaires</small></blockquote>
     </div>
   </div>
 </div>
@@ -379,16 +381,16 @@ body.g2 .txt blockquote small{opacity:.85}
 </section>
 </div>
 <section class="info" id="info" aria-label="Infos pratiques" data-lenis-prevent>
-  <p class="dt">Du 22 septembre 2026<br>au 25 avril 2027</p>
-  <p class="lieu">Musée de la musique, Cité de la musique<br>Philharmonie de Paris</p>
+  <p class="dt">Du 22 septembre 2026<br>au 25 avril 2027</p>
+  <p class="lieu">Musée de la musique, Cité de la musique<br>Philharmonie de Paris</p>
   <div class="acc">
-    <details name="ip" open><summary>Horaires</summary><p>Du mardi au vendredi, de 12 h à 18 h<br>Samedi et dimanche, de 10 h à 18 h<br>Fermé le 25 décembre et le 1<sup>er</sup> janvier</p></details>
-    <details name="ip"><summary>Tarifs</summary><p>Plein tarif : 12 €<br>Tarifs réduits : 10 € et 6 € (moins de 26 ans, demandeurs d’emploi, minima sociaux)<br>Gratuit : moins de 12 ans, personnes en situation de handicap et accompagnateurs…<br>Avec accès à la collection permanente</p></details>
-    <details name="ip"><summary>Accès</summary><p>221 avenue Jean-Jaurès, 75019 Paris<br>Métro 5 et tram 3b : Porte de Pantin</p></details>
+    <details name="ip" open><summary>Horaires</summary><p>Du mardi au vendredi, de 12 h à 18 h<br>Samedi et dimanche, de 10 h à 18 h<br>Fermé le 25 décembre et le 1<sup>er</sup> janvier</p></details>
+    <details name="ip"><summary>Tarifs</summary><p>Plein tarif : 12 €<br>Tarifs réduits : 10 € et 6 € (moins de 26 ans, demandeurs d’emploi, minima sociaux)<br>Gratuit : moins de 12 ans, personnes en situation de handicap et accompagnateurs…<br>Avec accès à la collection permanente</p></details>
+    <details name="ip"><summary>Accès</summary><p>221 avenue Jean-Jaurès, 75019 Paris<br>Métro 5 et tram 3b : Porte de Pantin</p></details>
   </div>
   <p class="note">Réservation indispensable avant toute visite.</p>
   <span class="sp"></span>
-  <a class="go" href="https://philharmoniedeparis.fr/fr/activite/exposition/30026-hassan-hajjaj-my-rock-stars" target="_blank" rel="noopener">Réserver mon billet<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+  <a class="go" href="https://philharmoniedeparis.fr/fr/activite/exposition/30026-hassan-hajjaj-my-rock-stars" target="_blank" rel="noopener">Réserver mon billet<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
 </section>
 <audio id="music" loop preload="auto"></audio>
 <input type="file" id="pick" accept="audio/*" hidden>
@@ -399,7 +401,7 @@ body.g2 .txt blockquote small{opacity:.85}
     <div class="hero" id="hero">
       <h1><span class="my">my</span><span class="it">Rock Stars</span></h1>
       <img class="hhTop" id="hhTop" alt="" aria-hidden="true">
-      <p>Du 22 septembre 2026 au 25 avril 2027</p>
+      <p>Du 22 septembre 2026 au 25 avril 2027</p>
     </div>
   </div>
 </section>
@@ -410,12 +412,12 @@ body.g2 .txt blockquote small{opacity:.85}
 <footer class="credits" aria-label="Crédits">
   <h2>Crédits</h2>
   <dl>
-    <dt>Textes</dt><dd>Philharmonie de Paris : <a href="https://philharmoniedeparis.fr/fr/activite/exposition/30026-hassan-hajjaj-my-rock-stars" target="_blank" rel="noopener">page de l’exposition</a> et présentation de l’exposition par ses commissaires, Marion Challier et Inès Geoffroy.</dd>
-    <dt>Photographies</dt><dd>© Hassan Hajjaj : Lynette Yiadom Boakye (2017) et Bumi Sittin’ (2013), série My Rockstars ; Atlantic Johnson (2023) et Buck Betty (2025), courtesy Vigo Gallery et Hassan Hajjaj Studio. Portrait de Hassan Hajjaj © Jenny Fremont.</dd>
-    <dt>Motifs</dt><dd>Détails textiles d’œuvres de Hassan Hajjaj, d’après Creative Boom (2019) et Hyphen (2026).</dd>
+    <dt>Textes</dt><dd>Philharmonie de Paris : <a href="https://philharmoniedeparis.fr/fr/activite/exposition/30026-hassan-hajjaj-my-rock-stars" target="_blank" rel="noopener">page de l’exposition</a> et présentation de l’exposition par ses commissaires, Marion Challier et Inès Geoffroy.</dd>
+    <dt>Photographies</dt><dd>© Hassan Hajjaj : Lynette Yiadom Boakye (2017) et Bumi Sittin’ (2013), série My Rockstars ; Atlantic Johnson (2023) et Buck Betty (2025), courtesy Vigo Gallery et Hassan Hajjaj Studio. Portrait de Hassan Hajjaj © Jenny Fremont.</dd>
+    <dt>Motifs</dt><dd>Détails textiles d’œuvres de Hassan Hajjaj, d’après Creative Boom (2019) et Hyphen (2026).</dd>
     <dt>Musique</dt><dd>« Kounti Cheba », Acid Arab.</dd>
   </dl>
-  <p class="end">Projet étudiant LISAA, 2026. Site non officiel, réalisé à des fins pédagogiques.</p>
+  <p class="end">Projet étudiant LISAA, 2026. Site non officiel, réalisé à des fins pédagogiques.</p>
 </footer>
 </main>
 
@@ -905,7 +907,7 @@ requestAnimationFrame(loop);
 /* scroll : on entre dans l'anneau */
 /* ---------- scène 2 : les motifs deviennent canettes, le titre coule vers « Hassan Hajjaj » puis « Andy Wahlou » ---------- */
 function splitChars(el){ const walk=n=>{ [...n.childNodes].forEach(c=>{ if(c.nodeType===3){ const f=document.createDocumentFragment(); [...c.textContent].forEach(ch=>{ const sp=document.createElement('span'); sp.className='c'; sp.textContent=ch===' '?' ':ch; f.appendChild(sp); }); c.replaceWith(f); } else walk(c); }); }; walk(el); return el.querySelectorAll('.c'); }
-function splitWords(el){ const walk=n=>{ [...n.childNodes].forEach(c=>{ if(c.nodeType===3){ const f=document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(w=>{ if(!w) return; if(/^\s+$/.test(w)){ f.appendChild(document.createTextNode(' ')); return; } const sp=document.createElement('span'); sp.className='w'; sp.textContent=w; f.appendChild(sp); }); c.replaceWith(f); } else if(!c.classList||!c.classList.contains('sr')) walk(c); }); }; walk(el); return el.querySelectorAll('.w,i'); }
+function splitWords(el){ const walk=n=>{ [...n.childNodes].forEach(c=>{ if(c.nodeType===3){ const f=document.createDocumentFragment(); c.textContent.split(/([ \t\r\n]+)/).forEach(w=>{ if(!w) return; if(/^[ \t\r\n]+$/.test(w)){ f.appendChild(document.createTextNode(' ')); return; } const sp=document.createElement('span'); sp.className='w'; sp.textContent=w; f.appendChild(sp); }); c.replaceWith(f); } else if(!c.classList||!c.classList.contains('sr')) walk(c); }); }; walk(el); return el.querySelectorAll('.w,i'); }
 const L=[...document.querySelectorAll('.t2 h2')].map(splitChars);
 const PZ=[...document.querySelectorAll('.pz')];
 const WA=splitWords(document.querySelector('#tA p')), WB=splitWords(document.querySelector('#tB p'));
