@@ -790,21 +790,19 @@ function placeFrame(){
       if(F5[i].v<=0) x=Math.min(x, BAND.x0+NC*BAND.cw-.3*Math.sin(Math.PI*b));
       // scène 5 : les tissus partent vers la gauche avant la caméra, l'un après l'autre ; en vol ils s'allongent,
       // ondulent et se superposent en feuilles, puis se reposent en bande à l'endroit où la caméra arrive
-      if(S.sl>0){ const j=i<NC/2?NC/2-1-i:NC+NC/2-1-i, p=Math.min(1,Math.max(0,S.sl*1.6-j/(NC-1)*.6)), ep=p*p*(3-2*p), fs=Math.sin(Math.PI*p);
+      if(S.sl>0){ const j=i<NC/2?NC/2-1-i:NC+NC/2-1-i, p=Math.min(1,Math.max(0,S.sl*1.6-j/(NC-1)*.6)), ep=p*p*(3-2*p), fs=p<.5?Math.sin(Math.PI*p):1;
         x-=DX5*ep; const c=BAND.x0+NC*BAND.cw/2-DX5*ep;
         x+=(c+(j-11.5)*.16-x)*fs*.85 - fs*1.6; y+=(-DY-.55+(j-11.5)*.15-y)*fs*.9 + fs*.12*Math.sin(tsec*1.3+j*.5);
         z+=fs*(.4+j*.05); zx*=1+fs*5.5; zy+=(BAND.h0*.42/HGT-zy)*fs*.9; bwF=fs; } }
     // scène 5 : la bande remonte d'un coup et se referme en grand cadre vide ; en vol, le tissu se tord et vient vers nous
     let bw=BD[i].v; const f5=F5[i].v; if(bwF>0) bw=1-.48*bwF;
-    if(f5>0){ const k=f5<.5?4*f5*f5*f5:1-Math.pow(-2*f5+2,3)/2, fl=Math.sin(Math.PI*f5), L=F5G.Lc;
-      // deux colonnes de part et d'autre de la carte : les motifs montent lentement et reviennent par le bas, en boucle
-      const yy=((F5G.kk[i]*F5G.sp + F5G.lp)%L + L)%L - L/2, ph=yy/L*Math.PI*4 + F5G.col[i]*1.3;
-      const ys=yy+F5G.y+DY, V=F5G.vh, ef=Math.min(1,Math.max(0,(V*.36-ys)/(V*.16)),Math.max(0,(ys+V*.46)/(V*.14))), ee=Math.max(0,(ef*ef*(3-2*ef)-.04)/.96);
-      // en haut, le motif s'efface en rétrécissant avant le header ; il renaît en bas de la même façon
-      const t=[F5G.col[i]*F5G.cx, yy, F5G.cwid*ee, F5G.hs*ee], x5=F5G.x+t[0]+(ee<.12&&k>.999?1e3:0), y5=F5G.y+t[1], w5=S.w5*(.5+.5*Math.sin(ph));
-      bw=1-(.18*S.w5*(.5+.5*Math.sin(ph+1.1)))*k;
+    if(f5>0){ const k=f5<.5?4*f5*f5*f5:1-Math.pow(-2*f5+2,3)/2, fl=Math.sin(Math.PI*f5);
+      // les motifs font le tour de la carte des infos, lentement, en boucle : ils montent à gauche, passent en haut, redescendent à droite
+      const P=F5G.P, u=((F5G.u0[i]+F5G.lp)%P+P)%P, q=F5G.at(u), ph=u/P*Math.PI*6;
+      const t=[q[0], q[1], F5G.s, F5G.s], x5=F5G.x+t[0], y5=F5G.y+t[1], w5=S.w5*(.5+.5*Math.sin(ph));
+      bw=1-(.16*S.w5*(.5+.5*Math.sin(ph+1.1)))*k;
       // la bande se replie autour du cadre : le bas se pose d'abord, les côtés montent, le haut se ferme en dernier
-      x+=(x5-x)*k; y+=(y5-y)*k; z=z*(1-k) + fl*.45 + k*(.18*w5 + (F5G.kk[i]%2)*.012 + e*.04 + kick*.02*amp);
+      x+=(x5-x)*k; y+=(y5-y)*k; z=z*(1-k) + fl*.45 + k*(.18*w5 + (i%2)*.012 + e*.04 + kick*.02*amp);
       zx+=(t[2]*.94/(RAD*ARC)*(1+e*.04)-zx)*k; zy+=(t[3]*.92/HGT*(1+e*.04)-zy)*k; }
     x+=HTL.x[i]; y+=HTL.y[i]; z+=HTL.z[i];
     u.bw.value=bw; { const kb=BD[i].v*BD[i].v*(3-2*BD[i].v); u.ur.value=1+Math.max(0,zy/zx-1)*kb; } u.fc.value.set(x, y, z); u.fz.value.set(zx, zy); });
@@ -820,22 +818,22 @@ document.fonts&&document.fonts.ready.then(()=>layoutBand());
 // scène 5 : grand cadre vide (6 tissus par côté), à droite du texte ; son ouverture accueille la carte des infos
 const F5G={slot:[]}, DX5=9;   // travelling vers la gauche entre la scène 4 et la scène 5
 function layoutF5(){ const narrow=innerWidth/innerHeight<1, vh=2*Math.tan(cam.fov*Math.PI/360)*9, vw=vh*cam.aspect;
-  const H = narrow ? Math.min(vh*.6, vw*.94/.75) : Math.min(vh*.82, vw*.42/.75), W=H*.75, B=H*.085;
-  F5G.x = CX - DX5 + (narrow ? 0 : vw*.055); F5G.y = -DY - (narrow ? vh*.12 : vh*.035);
+  const H = narrow ? Math.min(vh*.6, vw*.94/.75) : Math.min(vh*.7, vw*.42/.75), W=H*.75, B=H*.085;
+  F5G.x = CX - DX5 + (narrow ? 0 : vw*.055); F5G.y = -DY - (narrow ? vh*.12 : vh*.05);
   F5G.tiles=SLOT.map(([c,r])=>{
     if(r===0||r===7) return [-W/2+(c+.5)*W/6, (r===0?1:-1)*(H/2-B/2), W/6, B];
     const hs=(H-2*B)/6; return [(c===0?-1:1)*(W/2-B/2), H/2-B-(r-.5)*hs, B, hs]; });
-  // colonnes : bord intérieur sur le bord de l'ouverture, 12 motifs par colonne, boucle plus haute que l'écran
-  F5G.cwid=B*1.9; F5G.cx=W/2-B+F5G.cwid/2; F5G.hs=(H-2*B)/6; F5G.sp=Math.max(F5G.hs*.98, vh*1.32/12); F5G.Lc=12*F5G.sp; F5G.spd=vh*.022; F5G.lp=F5G.lp||0; F5G.vh=vh;
-  F5G.col=[]; F5G.kk=[]; F5G.del=[]; mats.forEach((m,i)=>{ const j=i<NC/2?NC/2-1-i:NC+NC/2-1-i, c=j<NC/2?0:1, kk=c?j-NC/2:NC/2-1-j;
-    F5G.col[i]=c?1:-1; F5G.kk[i]=kk; F5G.del[i]=kk+c*.5; });
+  // le tour : un rectangle autour de l'ouverture, 24 motifs carrés régulièrement espacés
+  F5G.s=B*1.6; const ra=W/2-B+F5G.s/2, rb=H/2-B+F5G.s/2; F5G.P=4*(ra+rb); F5G.spd=vh*.03; F5G.lp=F5G.lp||0;
+  F5G.at=u=>{ if(u<2*rb) return [-ra,-rb+u]; u-=2*rb; if(u<2*ra) return [-ra+u,rb]; u-=2*ra; if(u<2*rb) return [ra,rb-u]; u-=2*rb; return [ra-u,-rb]; };
+  F5G.u0=[]; F5G.del=[]; mats.forEach((m,i)=>{ const j=i<NC/2?NC/2-1-i:NC+NC/2-1-i; F5G.u0[i]=j*F5G.P/NC; F5G.del[i]=j*.5; });
   // l'ouverture du cadre, en pixels (caméra centrée sur CX, -DY)
   const ppu=innerHeight/vh, cxp=innerWidth/2+(F5G.x-(CX-DX5))*ppu, cyp=innerHeight/2-(F5G.y+DY)*ppu, ow=(W-2*B)*ppu, oh=(H-2*B)*ppu, g=Math.max(6,B*ppu*.12);
   const el=document.getElementById('info'); Object.assign(el.style,{left:(cxp-ow/2+g)+'px', top:(cyp-oh/2+g)+'px', width:(ow-2*g)+'px', height:(oh-2*g)+'px'}); F5G.ppu=ppu; F5G.ir={l:cxp-ow/2+g, t:cyp-oh/2+g, w:ow-2*g, h:oh-2*g}; }
 function layoutCans(){ const narrow=innerWidth/innerHeight<1; canRoot.position.set(narrow?-2.7:-1.45, narrow?-.9:0, narrow?-1.5:0); canRoot.scale.setScalar(narrow?.82:1); }
 
 /* état piloté par le scroll */
-const S = {spin:0, camZ:13, camY:2.6, look:0, tilt:.22, spread:1, ab:1, stack:0, lookX:0, camX:0, fr:0, rv:0, ph:0, nf:0, w5:0, sl:0};
+const S = {spin:0, camZ:13, camY:2.6, look:0, tilt:.22, spread:1, ab:1, stack:0, lookX:0, camX:0, fr:0, rv:0, ph:0, nf:0, w5:0, sl:0, gl:0};
 function size(){ const W=innerWidth, H=innerHeight; R.setSize(W,H,false); cam.aspect=W/H; cam.fov = W<700 ? 44 : 32; cam.updateProjectionMatrix(); }
 size(); layoutCans(); layoutFrame(); layoutBand(); layoutF5(); addEventListener('resize', ()=>{ size(); layoutCans(); layoutFrame(); layoutBand(); layoutF5(); });
 const mouse={x:0,y:0,tx:0,ty:0}; addEventListener('pointermove',e=>{mouse.tx=e.clientX/innerWidth-.5; mouse.ty=e.clientY/innerHeight-.5; PT.x=e.clientX; PT.y=e.clientY; PT.on=true;});
@@ -893,6 +891,8 @@ function loop(now){
   ring.rotation.z = mouse.x*-.06; ring.rotation.x = S.tilt*.4 + mouse.y*.05;
   const amp = reduce?0:1; ring.scale.setScalar(1 + kick*.035*amp);
   ring.children.forEach((m,i)=>{ const e=bands[i]*amp, a=i*Math.PI*2/NC, hz=HTL.z[i]; m.position.y = m.userData.y0*S.spread + (playing?0:Math.sin(idle*3+i)*.04) + e*.12 + HTL.y[i]; m.position.x=Math.sin(a)*hz; m.position.z=Math.cos(a)*hz; m.rotation.y=a+HTL.x[i]*.9; const r=1+e*.08+kick*.025; m.scale.set(r, 1+e*.28, r); });
+  // la carte de verre part vers la gauche avec les tissus, puis la caméra la rattrape au centre du cadre
+  if(typeof cw!=='undefined'){ const g=Math.sin(Math.PI*S.gl)*(1-.35*S.gl); cw.style.translate = g>.001 ? (-g*innerWidth*.3).toFixed(1)+'px '+(-g*innerHeight*.05).toFixed(1)+'px' : ''; }
   const pk=1-S.nf; cam.position.set(mouse.x*.6*(1-S.fr*.6)*pk + S.camX, S.camY - mouse.y*.3*(1-S.fr*.6)*pk, S.camZ); cam.lookAt(S.lookX + S.camX, S.look - mouse.y*.3*pk, Math.min(0, S.camZ - 2.5));
   const ab = S.ab*(1+Math.min(2,Math.abs(vel)*3) + kick*.6);
   let bsum=0; for(let i=0;i<NC;i++) bsum+=bands[i]; bsum/=NC;
@@ -1052,6 +1052,7 @@ const tl5=gsap.timeline()
   .fromTo(S,{camX:CX},{camX:CX-DX5, duration:.36, ease:'power2.inOut', immediateRender:false},.05)
   // les tissus partent avant la caméra
   .fromTo(S,{sl:0},{sl:1, duration:.3, ease:'none', immediateRender:false},.02)
+  .fromTo(S,{gl:0},{gl:1, duration:.42, ease:'sine.inOut', immediateRender:false},.04)
   // la toile rose de la scène 3 sort par la droite, comme la toile bleue était sortie par la gauche
   .fromTo('#m3',{xPercent:0},{xPercent:160, duration:.3, ease:'power2.inOut', immediateRender:false},.05)
   .fromTo('#m3',{opacity:1},{opacity:0, duration:.08, immediateRender:false},.27)
