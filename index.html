@@ -102,7 +102,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.6);opacity:0}}
 .rail a.on::after{transform:scale(calc(1.05 + var(--kick,0) * .45))!important;transition:background .4s}
 .rail ol{list-style:none;margin:0;padding:0;position:absolute;inset:6% 0 0 0;display:flex;flex-direction:column;justify-content:space-between;height:80%}
-.rail a{display:flex;align-items:center;justify-content:flex-end;gap:30px;min-height:44px;font-size:14px;color:rgba(20,22,31,var(--o,.3));transition:color .4s,font-size .4s,transform .4s}
+.rail a{display:flex;align-items:center;justify-content:flex-end;gap:30px;min-height:44px;font-size:16px;color:rgba(20,22,31,var(--o,.3));transition:color .4s,font-size .4s,transform .4s}
 .rail a::after{content:"";width:18px;height:18px;border-radius:50%;background:rgba(20,22,31,var(--o,.3));flex:none;transition:background .4s,transform .4s}
 .rail a.on{font-size:19px;color:var(--ink)}.rail a.on::after{background:var(--ink);transform:scale(1.05)}
 .rail a.off{pointer-events:none}
@@ -114,7 +114,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .rail a.on::after{background:var(--c)}
 .rail a.on::before{border-color:var(--c)}
 
-.cue{position:absolute;left:4.4vw;bottom:4vh;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:24px;transition:opacity .5s}
+.cue{position:absolute;right:calc(4.4vw - 11px);bottom:4vh;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:24px;transition:opacity .5s}
 .cue svg{width:40px;height:auto;overflow:visible}
 .cue .wh{animation:wh 1.6s ease-in-out infinite}
 @keyframes wh{0%{transform:translateY(0);opacity:1}70%{transform:translateY(7px);opacity:0}100%{opacity:0}}
