@@ -134,6 +134,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .mat.m2{background:repeating-linear-gradient(180deg,#1d5fc4 0 22px,#f2952a 22px 44px,#2fc2cf 44px 52px,#f2952a 52px 74px,#1d5fc4 74px 96px,#fff1dc 96px 100px)}
 .mat.m3{background:repeating-linear-gradient(180deg,#e2307a 0 20px,#ff9ec4 20px 28px,#b5134d 28px 48px,#ffe2ee 48px 52px)}
 .mat.m3{left:40.5vw;right:23.4vw;top:14.5vh;bottom:4.5vh}
+.mat.m5{background:repeating-linear-gradient(180deg,#38a334 0 20px,#ffd60d 20px 28px,#1f6e1d 28px 48px,#fff4c2 48px 52px);right:auto;bottom:auto}   /* toile verte et jaune de la scène 5, accrochée derrière la carte et le tour de motifs */
 .mat.m4{background:repeating-linear-gradient(180deg,#ff6902 0 22px,#ffd60d 22px 30px,#c94a00 30px 52px,#fff1dc 52px 56px,#ff6902 56px 78px,#009dc1 78px 84px);left:33vw;right:23vw;top:9vh;bottom:0}   /* toile orange (couleur du chapitre 4 dans le dossier de presse), derrière la carte son */   /* plus grande que le cadre des portraits, pour qu'on la voie autour */
 @media(max-width:900px){.mat{left:0;right:0;top:52vh;bottom:0}}
 .sweep::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 120% 90% at 50% 45%,transparent 55%,rgba(20,18,14,.13) 100%)}
@@ -308,7 +309,7 @@ body.g2 .txt blockquote small{opacity:.85}
 </div>
 
 <div class="sweep" id="sweep" aria-hidden="true"></div>
-<div class="mat m2" id="m2" aria-hidden="true"></div><div class="mat m3" id="m3" aria-hidden="true"></div>
+<div class="mat m2" id="m2" aria-hidden="true"></div><div class="mat m3" id="m3" aria-hidden="true"></div><div class="mat m5" id="m5" aria-hidden="true"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div class="hh" id="hh"><b>Hassan Hajjaj</b><p>Photographe, styliste et plasticien</p><small>Hassan Hajjaj © Jenny Fremont</small></div>
 <div class="stage" id="stage">
@@ -829,7 +830,9 @@ function layoutF5(){ const narrow=innerWidth/innerHeight<1, vh=2*Math.tan(cam.fo
   F5G.u0=[]; F5G.del=[]; mats.forEach((m,i)=>{ const j=i<NC/2?NC/2-1-i:NC+NC/2-1-i; F5G.u0[i]=j*F5G.P/NC; F5G.del[i]=j*.5; });
   // l'ouverture du cadre, en pixels (caméra centrée sur CX, -DY)
   const ppu=innerHeight/vh, cxp=innerWidth/2+(F5G.x-(CX-DX5))*ppu, cyp=innerHeight/2-(F5G.y+DY)*ppu, ow=(W-2*B)*ppu, oh=(H-2*B)*ppu, g=Math.max(6,B*ppu*.12);
-  const el=document.getElementById('info'); Object.assign(el.style,{left:(cxp-ow/2+g)+'px', top:(cyp-oh/2+g)+'px', width:(ow-2*g)+'px', height:(oh-2*g)+'px'}); F5G.ppu=ppu; F5G.ir={l:cxp-ow/2+g, t:cyp-oh/2+g, w:ow-2*g, h:oh-2*g}; }
+  const el=document.getElementById('info'); Object.assign(el.style,{left:(cxp-ow/2+g)+'px', top:(cyp-oh/2+g)+'px', width:(ow-2*g)+'px', height:(oh-2*g)+'px'}); F5G.ppu=ppu; F5G.ir={l:cxp-ow/2+g, t:cyp-oh/2+g, w:ow-2*g, h:oh-2*g};
+  // la toile : un peu plus grande que le tour de motifs, décalée vers le haut à gauche comme celles des scènes 2 et 3
+  const mw=(2*ra+F5G.s*1.5)*ppu, mh=(2*rb+F5G.s*1.15)*ppu; Object.assign(document.getElementById('m5').style,{left:(cxp-mw/2+F5G.s*ppu*.3)+'px', top:(cyp-mh/2+F5G.s*ppu*.18)+'px', width:mw+'px', height:mh+'px'}); }
 function layoutCans(){ const narrow=innerWidth/innerHeight<1; canRoot.position.set(narrow?-2.7:-1.45, narrow?-.9:0, narrow?-1.5:0); canRoot.scale.setScalar(narrow?.82:1); }
 
 /* état piloté par le scroll */
@@ -1053,6 +1056,8 @@ const tl5=gsap.timeline()
   // les tissus partent avant la caméra
   .fromTo(S,{sl:0},{sl:1, duration:.3, ease:'none', immediateRender:false},.02)
   .fromTo(S,{gl:0},{gl:1, duration:.42, ease:'sine.inOut', immediateRender:false},.04)
+  // la toile de la scène 5 arrive par la gauche, avec le travelling
+  .fromTo('#m5',{xPercent:-170, opacity:0},{xPercent:0, opacity:1, duration:.32, ease:'power2.inOut', immediateRender:false},.12)
   // la toile rose de la scène 3 sort par la droite, comme la toile bleue était sortie par la gauche
   .fromTo('#m3',{xPercent:0},{xPercent:160, duration:.3, ease:'power2.inOut', immediateRender:false},.05)
   .fromTo('#m3',{opacity:1},{opacity:0, duration:.08, immediateRender:false},.27)
