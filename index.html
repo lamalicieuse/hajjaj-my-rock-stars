@@ -104,7 +104,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .rail ol{list-style:none;margin:0;padding:0;position:absolute;inset:6% 0 0 0;display:flex;flex-direction:column;justify-content:space-between;height:80%}
 .rail a{display:flex;align-items:center;justify-content:flex-end;gap:30px;min-height:44px;font-size:16px;color:rgba(20,22,31,var(--o,.3));transition:color .4s,font-size .4s,transform .4s}
 .rail a::after{content:"";width:18px;height:18px;border-radius:50%;background:rgba(20,22,31,var(--o,.3));flex:none;transition:background .4s,transform .4s}
-.rail a.on{font-size:19px;color:var(--ink)}.rail a.on::after{background:var(--ink);transform:scale(1.05)}
+.rail a.on{font-size:19px;color:var(--ink)}
+/* chapitre actif : la typo passe en gras par fondu enchaîné (version grasse superposée, calée à droite) */
+.rail a .t{position:relative;display:inline-block}
+.rail a .r{display:inline-block;transition:opacity .55s ease,filter .55s ease,letter-spacing .55s ease}
+.rail a .t::after{content:attr(data-t);position:absolute;right:0;top:0;white-space:nowrap;font-weight:500;-webkit-text-stroke:.4px currentColor;letter-spacing:.06em;opacity:0;filter:blur(4px);transition:opacity .55s ease,filter .55s ease,letter-spacing .55s ease;pointer-events:none}
+.rail a.on .r{opacity:0;filter:blur(4px);letter-spacing:.06em}
+.rail a.on .t::after{opacity:1;filter:blur(0);letter-spacing:.045em}.rail a.on::after{background:var(--ink);transform:scale(1.05)}
 .rail a.off{pointer-events:none}
 .rail a{letter-spacing:.045em;white-space:nowrap}
 .rail a::after,.rail a.on::before{border-radius:0}
@@ -304,11 +310,11 @@ body.g2 .txt blockquote small{opacity:.85}
     <a class="resa" href="https://philharmoniedeparis.fr/fr/activite/exposition/30026-hassan-hajjaj-my-rock-stars" target="_blank" rel="noopener">réserver</a>
   </header>
   <nav class="rail" id="rail" aria-label="Chapitres"><span class="prog"></span><ol>
-    <li><a href="#s1" class="on" data-go="s1">my Rock Stars</a></li>
-    <li><a href="#s2" data-go="s2" style="--o:.9">Hassan Hajjaj</a></li>
-    <li><a href="#s3" data-go="s3" style="--o:.5">Anatomie d’un portrait</a></li>
-    <li><a href="#s4" data-go="s4" style="--o:.25">Acid Arab</a></li>
-    <li><a href="#s5" data-go="s5" style="--o:.1">Infos pratiques</a></li>
+    <li><a href="#s1" class="on" data-go="s1"><span class="t" data-t="my Rock Stars"><span class="r">my Rock Stars</span></span></a></li>
+    <li><a href="#s2" data-go="s2" style="--o:.9"><span class="t" data-t="Hassan Hajjaj"><span class="r">Hassan Hajjaj</span></span></a></li>
+    <li><a href="#s3" data-go="s3" style="--o:.5"><span class="t" data-t="Anatomie d’un portrait"><span class="r">Anatomie d’un portrait</span></span></a></li>
+    <li><a href="#s4" data-go="s4" style="--o:.25"><span class="t" data-t="Acid Arab"><span class="r">Acid Arab</span></span></a></li>
+    <li><a href="#s5" data-go="s5" style="--o:.1"><span class="t" data-t="Infos pratiques"><span class="r">Infos pratiques</span></span></a></li>
   </ol></nav>
   <div class="cue" id="cue" aria-hidden="true">
     <span>scroll</span>
