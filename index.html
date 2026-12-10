@@ -82,15 +82,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .title .my{font-family:"General Sans";font-weight:300;font-size:.82em}
 .snd{display:flex;align-items:center;gap:16px;justify-self:end;min-height:44px}
 /* cartouche de verre : fond clair translucide, flou d'arrière-plan, liseré blanc et reflet en haut */
-.snd{padding:7px 20px 7px 16px;border-radius:999px;background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,255,255,.22));backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 28px -14px rgba(20,22,31,.35),0 1px 3px rgba(20,22,31,.08);transition:background .3s,box-shadow .3s}
+.snd{box-sizing:border-box;align-self:center;height:clamp(44px,2.7vw,51px);min-height:0;gap:11px;padding:0 18px 0 16px;border-radius:999px;background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,255,255,.22));backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 28px -14px rgba(20,22,31,.35),0 1px 3px rgba(20,22,31,.08);transition:background .3s,box-shadow .3s}
 .snd:hover{background:linear-gradient(150deg,rgba(255,255,255,.78),rgba(255,255,255,.34))}
 @media(max-width:900px){.snd{padding:7px 12px;gap:0}}
-.eq{display:flex;align-items:flex-end;gap:4px;height:clamp(28px,2.6vw,50px)}
-.eq i{width:6px;border-radius:3px;background:var(--ink);height:var(--h);transform-origin:50% 100%}
+.eq{display:flex;align-items:flex-end;gap:3px;height:clamp(15px,1.1vw,20px)}
+.eq i{width:4px;border-radius:2px;background:var(--ink);height:var(--h);transform-origin:50% 100%}
 .snd.on .eq i{animation:eq .55s ease-in-out infinite alternate;animation-delay:calc(var(--k) * -.13s)}
 .snd.live .eq i{animation:none;height:100%;transition:transform .06s linear}
 @keyframes eq{0%{transform:scaleY(.3)}100%{transform:scaleY(1)}}
-.snd .lab{font-size:clamp(13px,1vw,18px);line-height:1.05;text-align:left}
+.snd .lab{font-size:clamp(12px,.82vw,15px);line-height:1.1;text-align:left}
 .resa{display:inline-flex;align-items:center;justify-content:center;min-height:44px;height:clamp(44px,2.7vw,51px);padding:0 clamp(20px,1.7vw,34px);border:2px solid var(--red);border-radius:30px;color:var(--red);font-size:clamp(15px,1.05vw,20px);font-weight:400;transition:background .3s,color .3s}
 .resa:hover{background:var(--red);color:#fff}
 
@@ -308,7 +308,7 @@ body.g2 .txt blockquote small{opacity:.85}
     <span class="rule" id="rule"></span>
     <p class="title" id="ttl" style="margin:0;opacity:0"><span class="my">my</span> <span class="bo it">Rock Stars</span></p>
     <button class="snd" id="snd" aria-pressed="false" aria-label="Écouter Kounti Cheba, Acid Arab">
-      <span class="eq"><i style="--h:37%;--k:0"></i><i style="--h:67%;--k:1"></i><i style="--h:51%;--k:2"></i><i style="--h:76%;--k:3"></i><i style="--h:100%;--k:4"></i><i style="--h:51%;--k:5"></i><i style="--h:67%;--k:6"></i><i style="--h:33%;--k:7"></i></span>
+      <span class="eq"><i style="--h:45%;--k:0"></i><i style="--h:80%;--k:1"></i><i style="--h:100%;--k:2"></i><i style="--h:62%;--k:3"></i><i style="--h:38%;--k:4"></i></span>
       <span class="lab">Kounti Cheba<br>Acid Arab</span>
     </button>
     <a class="resa" href="https://philharmoniedeparis.fr/fr/activite/exposition/30026-hassan-hajjaj-my-rock-stars" target="_blank" rel="noopener">réserver</a>
@@ -381,7 +381,7 @@ body.g2 .txt blockquote small{opacity:.85}
     </div>
   </div>
 </div>
-<span class="fly eq" id="flyEq" aria-hidden="true"><i style="--h:.37"></i><i style="--h:.67"></i><i style="--h:.51"></i><i style="--h:.76"></i><i style="--h:1"></i><i style="--h:.51"></i><i style="--h:.67"></i><i style="--h:.33"></i></span>
+<span class="fly eq" id="flyEq" aria-hidden="true"><i style="--h:.45"></i><i style="--h:.8"></i><i style="--h:1"></i><i style="--h:.62"></i><i style="--h:.38"></i></span>
 <span class="fly lab" id="flyLab" aria-hidden="true">Kounti Cheba</span>
 <div class="cw" id="cw">
 <div class="mph" id="mph" aria-hidden="true"></div>
@@ -913,7 +913,7 @@ function listen(t){
   // une bande de fréquences par carte : l'anneau devient un égaliseur circulaire
   const n=fd.length*.55;
   for(let i=0;i<NC;i++){ const k=(i<NC/2?i:NC-1-i)/(NC/2), lo=Math.floor(2+Math.pow(k,1.6)*n), v=(fd[lo]+fd[lo+1]+fd[lo+2])/765; bands[i]+= (v-bands[i])*(v>bands[i]?.25:.08); }
-  bars.forEach((el,j)=>{ const v=fd[2+Math.floor(Math.pow((j%8)/8,1.5)*n)]/255; el.style.transform='scaleY('+(.15+v*.85).toFixed(3)+')'; });
+  bars.forEach((el,j)=>{ const pc=el.parentNode.children, q=[...pc].indexOf(el)/pc.length, v=fd[2+Math.floor(Math.pow(q,1.5)*n)]/255; el.style.transform='scaleY('+(.15+v*.85).toFixed(3)+')'; });
 }
 function loop(now){
   const dt=Math.min(.05,(now-last)/1000); last=now; listen(now/1000); hoverUpdate(dt); if(playing){ beatRot += dt*.05; idle += (beatRot-idle)*Math.min(1,dt*3); } else { idle += dt*(reduce?0:.12); beatRot=idle; }
