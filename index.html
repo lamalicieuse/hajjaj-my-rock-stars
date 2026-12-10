@@ -246,7 +246,14 @@ body.g2 .txt blockquote small{opacity:.85}
 .credits{position:relative;z-index:19;min-height:100vh;background:#fff;padding:14vh 26vw 10vh 7vw;font-size:14px;line-height:1.6}
 .credits h2{margin:0 0 28px;font-family:Boska,serif;font-style:italic;font-weight:300;font-size:clamp(30px,2.6vw,46px)}
 .credits dl{margin:0;display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:12px 36px}
-.credits dt{font-weight:500}.credits dd{margin:0}
+.credits dt{font-weight:500;display:flex;align-items:baseline;gap:10px}.credits dd{margin:0}
+/* carrés de couleur du dossier de presse : un par rubrique, et une mosaïque dans la marge droite */
+.credits dt::before{content:"";flex:none;width:10px;height:10px;background:var(--q)}
+.credits dt:nth-of-type(1){--q:#009dc1}.credits dt:nth-of-type(2){--q:#38a334}.credits dt:nth-of-type(3){--q:#003baf}.credits dt:nth-of-type(4){--q:#ff6902}
+.credits .mos{margin-top:56px;display:grid;grid-template-columns:repeat(8,clamp(18px,1.9vw,32px));gap:clamp(5px,.5vw,8px)}
+.credits .mos i{aspect-ratio:1;background:var(--q)}
+.credits .mos i.v{background:none}
+@media(max-width:900px){.credits{padding-right:7vw}}
 .credits a{text-decoration:underline;text-underline-offset:3px}
 .credits .end{margin-top:40px;opacity:.6}
 @media(max-width:900px){body.c5 .rail a.on{font-size:0;gap:0}.tb.ip{width:88vw}.info{padding:14px 15px}.info .dt{font-size:21px}.info .lieu{font-size:13px;margin-top:.5em}.info .acc{margin-top:10px}.info summary{min-height:40px;font-size:15px}.info details p{font-size:13px;margin-bottom:10px}.info .note{font-size:12.5px;margin-top:10px}.info .go{min-height:44px;font-size:15px;padding:0 20px}.credits{padding:10vh 6vw 8vh}.credits dl{grid-template-columns:1fr;gap:4px}.credits dd{margin-bottom:12px}}
@@ -417,6 +424,7 @@ body.g2 .txt blockquote small{opacity:.85}
     <dt>Musique</dt><dd>« Kounti Cheba », Acid Arab.</dd>
   </dl>
   <p class="end">Projet étudiant LISAA, 2026. Site non officiel, réalisé à des fins pédagogiques.</p>
+  <div class="mos" aria-hidden="true"><i style="--q:#009dc1"></i><i class="v"></i><i style="--q:#ffd60d"></i><i style="--q:#ff6902"></i><i style="--q:#38a334"></i><i style="--q:#003baf"></i><i class="v"></i><i style="--q:#009dc1"></i><i class="v"></i><i style="--q:#ff6902"></i><i style="--q:#38a334"></i><i style="--q:#ffd60d"></i><i style="--q:#003baf"></i><i class="v"></i><i style="--q:#009dc1"></i><i class="v"></i></div>
 </footer>
 </main>
 
