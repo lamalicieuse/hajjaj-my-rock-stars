@@ -799,12 +799,12 @@ function placeFrame(){
     let bw=BD[i].v; const f5=F5[i].v; if(bwF>0) bw=1-.48*bwF;
     if(f5>0){ const k=f5<.5?4*f5*f5*f5:1-Math.pow(-2*f5+2,3)/2, fl=Math.sin(Math.PI*f5);
       // les motifs font le tour de la carte des infos, lentement, en boucle : ils montent à gauche, passent en haut, redescendent à droite
-      const P=F5G.P, u=((F5G.u0[i]+F5G.lp)%P+P)%P, q=F5G.at(u), ph=u/P*Math.PI*6;
-      const t=[q[0], q[1], F5G.s, F5G.s], x5=F5G.x+t[0], y5=F5G.y+t[1], w5=S.w5*(.5+.5*Math.sin(ph));
-      bw=1-(.16*S.w5*(.5+.5*Math.sin(ph+1.1)))*k;
+      const P=F5G.P, u=((F5G.u0[i]+F5G.lp)%P+P)%P, q=F5G.at(u), ph=u/P*Math.PI*4+tsec*.6;
+      // tous les motifs ont la même taille et restent à plat ; seule une houle douce les fait respirer
+      const t=[q[0], q[1], F5G.s, F5G.s], x5=F5G.x+t[0], y5=F5G.y+t[1], w5=S.w5*Math.sin(ph);
       // la bande se replie autour du cadre : le bas se pose d'abord, les côtés montent, le haut se ferme en dernier
-      x+=(x5-x)*k; y+=(y5-y)*k; z=z*(1-k) + fl*.45 + k*(.18*w5 + (i%2)*.012 + e*.04 + kick*.02*amp);
-      zx+=(t[2]*.94/(RAD*ARC)*(1+e*.04)-zx)*k; zy+=(t[3]*.92/HGT*(1+e*.04)-zy)*k; }
+      x+=(x5-x)*k; y+=(y5-y)*k; z=z*(1-k) + fl*.45 + k*(.06*w5 + (i%2)*.004);
+      zx+=(t[2]*.94/(RAD*ARC)-zx)*k; zy+=(t[3]*.94/HGT-zy)*k; }
     x+=HTL.x[i]; y+=HTL.y[i]; z+=HTL.z[i];
     u.bw.value=bw; { const kb=BD[i].v*BD[i].v*(3-2*BD[i].v); u.ur.value=1+Math.max(0,zy/zx-1)*kb; } u.fc.value.set(x, y, z); u.fz.value.set(zx, zy); });
 }
@@ -825,8 +825,18 @@ function layoutF5(){ const narrow=innerWidth/innerHeight<1, vh=2*Math.tan(cam.fo
     if(r===0||r===7) return [-W/2+(c+.5)*W/6, (r===0?1:-1)*(H/2-B/2), W/6, B];
     const hs=(H-2*B)/6; return [(c===0?-1:1)*(W/2-B/2), H/2-B-(r-.5)*hs, B, hs]; });
   // le tour : un rectangle autour de l'ouverture, 24 motifs carrés régulièrement espacés
-  F5G.s=B*1.6; const ra=W/2-B+F5G.s/2, rb=H/2-B+F5G.s/2; F5G.P=4*(ra+rb); F5G.spd=vh*.03; F5G.lp=F5G.lp||0;
-  F5G.at=u=>{ if(u<2*rb) return [-ra,-rb+u]; u-=2*rb; if(u<2*ra) return [-ra+u,rb]; u-=2*ra; if(u<2*rb) return [ra,rb-u]; u-=2*rb; return [ra-u,-rb]; };
+  // coins arrondis : les motifs tournent en douceur, sans se télescoper ; écart régulier entre chaque motif
+  let s0=B*1.6, ra=W/2-B+s0/2, rb=H/2-B+s0/2; const rc=s0*1.1, la=2*(ra-rc), lb=2*(rb-rc), lc=Math.PI*rc/2;
+  F5G.P=2*la+2*lb+4*lc; F5G.s=Math.min(s0, F5G.P/NC*.84); F5G.spd=vh*.025; F5G.lp=F5G.lp||0;
+  F5G.at=u=>{ const arc=(cx,cy,a0,v)=>{ const a=a0-v/rc; return [cx+rc*Math.cos(a), cy+rc*Math.sin(a)]; };
+    if(u<lb) return [-ra,-rb+rc+u]; u-=lb;
+    if(u<lc) return arc(-ra+rc, rb-rc, Math.PI, u); u-=lc;
+    if(u<la) return [-ra+rc+u, rb]; u-=la;
+    if(u<lc) return arc(ra-rc, rb-rc, Math.PI/2, u); u-=lc;
+    if(u<lb) return [ra, rb-rc-u]; u-=lb;
+    if(u<lc) return arc(ra-rc, -rb+rc, 0, u); u-=lc;
+    if(u<la) return [ra-rc-u, -rb]; u-=la;
+    return arc(-ra+rc, -rb+rc, -Math.PI/2, u); };
   F5G.u0=[]; F5G.del=[]; mats.forEach((m,i)=>{ const j=i<NC/2?NC/2-1-i:NC+NC/2-1-i; F5G.u0[i]=j*F5G.P/NC; F5G.del[i]=j*.5; });
   // l'ouverture du cadre, en pixels (caméra centrée sur CX, -DY)
   const ppu=innerHeight/vh, cxp=innerWidth/2+(F5G.x-(CX-DX5))*ppu, cyp=innerHeight/2-(F5G.y+DY)*ppu, ow=(W-2*B)*ppu, oh=(H-2*B)*ppu, g=Math.max(6,B*ppu*.12);
