@@ -925,8 +925,7 @@ function loop(now){
   ring.children.forEach((m,i)=>{ const e=bands[i]*amp, a=i*Math.PI*2/NC, hz=HTL.z[i]; m.position.y = m.userData.y0*S.spread + (playing?0:Math.sin(idle*3+i)*.04) + e*.12 + HTL.y[i]; m.position.x=Math.sin(a)*hz; m.position.z=Math.cos(a)*hz; m.rotation.y=a+HTL.x[i]*.9; const r=1+e*.08+kick*.025; m.scale.set(r, 1+e*.28, r); });
   // la carte de verre part vers la gauche avec les tissus, puis la caméra la rattrape au centre du cadre
   // la carte de verre sort par la gauche, puis le travelling la ramène, comme un objet du décor ; la toile verte aussi
-  if(typeof cw!=='undefined' && F5G.ppu){ const ox=S.gx*((CX-DX5)-S.camX)*F5G.ppu; cw.style.translate = Math.abs(ox)>.5 ? ox.toFixed(1)+'px 0' : '';
-    const om=((CX-DX5)-S.camX)*F5G.ppu; m5.style.translate = Math.abs(om)>.5 ? om.toFixed(1)+'px 0' : ''; }
+  if(typeof info!=='undefined' && F5G.ppu){ const om=((CX-DX5)-S.camX)*F5G.ppu, tr=Math.abs(om)>.5 ? om.toFixed(1)+'px 0' : ''; m5.style.translate=tr; info.style.translate=tr; }
   const pk=1-S.nf; cam.position.set(mouse.x*.6*(1-S.fr*.6)*pk + S.camX, S.camY - mouse.y*.3*(1-S.fr*.6)*pk, S.camZ); cam.lookAt(S.lookX + S.camX, S.look - mouse.y*.3*pk, Math.min(0, S.camZ - 2.5));
   const ab = S.ab*(1+Math.min(2,Math.abs(vel)*3) + kick*.6);
   let bsum=0; for(let i=0;i<NC;i++) bsum+=bands[i]; bsum/=NC;
@@ -1076,7 +1075,6 @@ function foldGeo(){ const a=MG.a, c=MG.c; if(!a||!c||!c.width) return; const s=a
   Object.assign(CR,{s, x:a.left-c.left*s, y:(a.top+a.height/2)-(c.top+c.height/2)*s}); }
 foldGeo(); document.fonts&&document.fonts.ready.then(()=>{ morphGeo(); foldGeo(); }); ScrollTrigger.addEventListener('refreshInit',()=>{ gsap.set(cw,{x:0,y:0,scale:1}); morphGeo(); foldGeo(); layoutF5(); });
 const narrowV=()=>innerWidth/innerHeight<1;
-gsap.set(infoIn,{opacity:0});
 // l'ouverture des détails : un seul à la fois (repli si l'attribut name n'est pas géré)
 if(matchMedia('(max-width:900px)').matches) info.querySelector('details').open=false;   // sur téléphone, tout est replié : la carte tient dans le cadre
 info.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) info.querySelectorAll('details').forEach(o=>{ if(o!==d) o.open=false; }); }));
@@ -1084,7 +1082,6 @@ const tl5=gsap.timeline()
   .fromTo('#tC',{x:0, opacity:1, filter:'blur(0px)'},{x:-300, opacity:0, filter:'blur(8px)', duration:.12, ease:'power1.in', immediateRender:false},0)
   // 1. tout sort de l'écran par la gauche : les tissus en feuilles, la carte de verre, le texte
   .fromTo(S,{sl:0},{sl:1, duration:.2, ease:'none', immediateRender:false},0)
-  .fromTo(S,{gx:0},{gx:1, duration:.13, ease:'power2.in', immediateRender:false},.03)
   // 2. puis le travelling vers la gauche, comme entre les scènes 2 et 3 : on rattrape les tissus, la toile et la carte
   .fromTo(S,{camX:CX},{camX:CX-DX5, duration:.26, ease:'sine.inOut', immediateRender:false},.14)
   .fromTo('#m5',{opacity:0},{opacity:1, duration:.02, immediateRender:false},.12)
@@ -1095,9 +1092,10 @@ const tl5=gsap.timeline()
   // la carte son se vide, son verre glisse avec le travelling et devient la carte des infos au centre du cadre ; le lecteur revient dans le header
   .fromTo([cardIn,cardH,cardEq],{opacity:1},{opacity:0, duration:.05, ease:'power1.in', immediateRender:false},0)
   .fromTo(card,{autoAlpha:1},{autoAlpha:0, duration:.01, immediateRender:false},.05)
-  .fromTo(mph,{x:()=>MG.c.left, y:()=>MG.c.top, width:()=>MG.c.width, height:()=>MG.c.height, borderRadius:()=>getComputedStyle(mph).borderRadius},
-              {x:()=>F5G.ir.l, y:()=>F5G.ir.t, width:()=>F5G.ir.w, height:()=>F5G.ir.h, borderRadius:22, duration:.3, ease:'power3.inOut', immediateRender:false},.22)
-  .fromTo(sndEl,{autoAlpha:0},{autoAlpha:1, duration:.05, immediateRender:false},.08)
+  // la carte son se referme et remonte dans le header, à la place de la cartouche (le chemin inverse de la scène 4)
+  .fromTo(mph,{x:()=>MG.c.left, y:()=>MG.c.top, width:()=>MG.c.width, height:()=>MG.c.height, opacity:1},
+              {x:()=>MG.a.left, y:()=>MG.a.top, width:()=>MG.a.width, height:()=>MG.a.height, opacity:0, duration:.12, ease:'expo.inOut', immediateRender:false},.03)
+  .fromTo(sndEl,{autoAlpha:0},{autoAlpha:1, duration:.04, immediateRender:false},.11)
   .fromTo(S,{nf:0},{nf:1, duration:.3, ease:'sine.inOut', immediateRender:false},.04);
 wave(tl5, L[4], cIn, cOut, .04);
 // la bande remonte du centre vers les bords, comme elle était descendue
@@ -1108,9 +1106,8 @@ tl5.fromTo('#tD blockquote',{opacity:0, x:-160, filter:'blur(8px)'},{opacity:1, 
    .fromTo(S,{w5:0},{w5:1, duration:.08, ease:'sine.inOut', immediateRender:false},.7)
    // le vide du cadre s'ouvre en carte de verre
    // le verre sombre s'éclaircit : la carte des infos apparaît par fondu à la même place
-   .fromTo(info,{autoAlpha:0},{autoAlpha:1, duration:.08, ease:'sine.inOut', immediateRender:false},.5)
-   .fromTo(mph,{opacity:1},{opacity:0, duration:.06, immediateRender:false},.56)
-   .fromTo(infoIn,{opacity:0, y:16, filter:'blur(6px)'},{opacity:1, y:0, filter:'blur(0px)', duration:.05, stagger:.012, immediateRender:false},.58)
+   // la carte des infos fait partie du décor de la scène 5 : elle arrive déjà prête avec la toile, pendant le travelling
+   .fromTo(info,{autoAlpha:0},{autoAlpha:1, duration:.02, immediateRender:false},.12)
    // sur téléphone, la citation laisse la place à la carte
    .fromTo('#tD',{opacity:1},{opacity:()=>narrowV()?0:1, duration:.04, immediateRender:false},.46)
    .to({},{duration:.001},.999);
