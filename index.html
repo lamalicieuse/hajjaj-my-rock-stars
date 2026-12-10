@@ -782,13 +782,15 @@ function placeFrame(){
       const k=b*b*(3-2*b), fl=Math.sin(Math.PI*b), g=Math.min(1,b/.82), kf=b<.82 ? g*g*1.05 : 1.05-.05*Math.sin(Math.PI*.5*(b-.82)/.18);
       const r0=y, r1=BAND.y+h/2+DY, att=Math.min(1,b/.1), yt=S.camY+r0+(r1-r0)*kf;
       x+=(q-x)*k + fl*.18*Math.sin(tsec*.8+i*.7); y+=(yt-y)*att*att*(3-2*att); z=z*(1-k)+fl*.6; zx+=(BAND.cw*.84/(RAD*ARC)-zx)*k; zy+=(h/HGT-zy)*k;
-      if(F5[i].v<=0) x=Math.min(x, BAND.x0+NC*BAND.cw-.3*Math.sin(Math.PI*b)); }
+      if(F5[i].v<=0) x=Math.min(x, BAND.x0+NC*BAND.cw-.3*Math.sin(Math.PI*b));
+      x-=DX5*S.sl; }   // scène 5 : la bande glisse en bloc vers la gauche, un peu en avance sur la caméra
     // scène 5 : la bande remonte d'un coup et se referme en grand cadre vide ; en vol, le tissu se tord et vient vers nous
     let bw=BD[i].v; const f5=F5[i].v;
-    if(f5>0){ const t=F5G.tiles[F5G.slot[i]], k=f5<.5?4*f5*f5*f5:1-Math.pow(-2*f5+2,3)/2, fl=Math.sin(Math.PI*f5), kx=.5*(k+f5);
+    if(f5>0){ const t=F5G.tiles[F5G.slot[i]], k=f5<.5?4*f5*f5*f5:1-Math.pow(-2*f5+2,3)/2, fl=Math.sin(Math.PI*f5);
       const x5=F5G.x+t[0], y5=F5G.y+t[1], w5=Math.sin(Math.PI*Math.min(1,Math.max(0,S.w5*1.6-F5G.slot[i]/24*.6)));
-      x+=(x5-x)*kx - fl*(.8+.3*Math.sin(i*1.7)); y+=(y5-y)*k + fl*.5; z=z*(1-k) + fl*1.4 + k*(.14*w5 + e*.04 + kick*.02*amp);
-      zx+=(t[2]*.94/(RAD*ARC)*(1+e*.04)-zx)*k; zy+=(t[3]*.92/HGT*(1+e*.04)-zy)*k; bw=1-.5*fl; }
+      // la bande se replie autour du cadre : le bas se pose d'abord, les côtés montent, le haut se ferme en dernier
+      x+=(x5-x)*k; y+=(y5-y)*k; z=z*(1-k) + fl*.45 + k*(.14*w5 + e*.04 + kick*.02*amp);
+      zx+=(t[2]*.94/(RAD*ARC)*(1+e*.04)-zx)*k; zy+=(t[3]*.92/HGT*(1+e*.04)-zy)*k; }
     x+=HTL.x[i]; y+=HTL.y[i]; z+=HTL.z[i];
     u.bw.value=bw; { const kb=BD[i].v*BD[i].v*(3-2*BD[i].v); u.ur.value=1+Math.max(0,zy/zx-1)*kb; } u.fc.value.set(x, y, z); u.fz.value.set(zx, zy); });
 }
@@ -809,15 +811,22 @@ function layoutF5(){ const narrow=innerWidth/innerHeight<1, vh=2*Math.tan(cam.fo
     if(r===0||r===7) return [-W/2+(c+.5)*W/6, (r===0?1:-1)*(H/2-B/2), W/6, B];
     const hs=(H-2*B)/6; return [(c===0?-1:1)*(W/2-B/2), H/2-B-(r-.5)*hs, B, hs]; });
   // le tissu le plus à gauche de la bande va dans la case la plus à gauche du cadre : les trajets montent sans se croiser
-  const ord=F5G.tiles.map((t,j)=>j).sort((a,b)=>F5G.tiles[a][0]-F5G.tiles[b][0] || F5G.tiles[a][1]-F5G.tiles[b][1]);
-  mats.forEach((m,i)=>{ F5G.slot[i]=ord[i<NC/2?NC/2-1-i:NC+NC/2-1-i]; });
+  // pourtour du cadre dans l'ordre : côté gauche (de haut en bas), bas (de gauche à droite), côté droit (de bas en haut), haut (de droite à gauche)
+  const T=F5G.tiles, idx=T.map((t,j)=>j), side=W/2-B, row=H/2-B;
+  const Lc=idx.filter(j=>T[j][0]<-side+1e-6&&Math.abs(T[j][1])<row).sort((a,b)=>T[b][1]-T[a][1]);
+  const Bt=idx.filter(j=>T[j][1]<=-row+1e-6).sort((a,b)=>T[a][0]-T[b][0]);
+  const Rc=idx.filter(j=>T[j][0]>side-1e-6&&Math.abs(T[j][1])<row).sort((a,b)=>T[a][1]-T[b][1]);
+  const Tp=idx.filter(j=>T[j][1]>=row-1e-6).sort((a,b)=>T[b][0]-T[a][0]);
+  const path=[...Lc,...Bt,...Rc,...Tp];
+  // le milieu de la bande va au milieu du bas : les deux bouts de la bande se rejoignent en haut
+  F5G.del=[]; mats.forEach((m,i)=>{ const j=i<NC/2?NC/2-1-i:NC+NC/2-1-i, pp=(j-3+NC)%NC; F5G.slot[i]=path[pp]; F5G.del[i]=Math.min(Math.abs(pp-8.5),NC-Math.abs(pp-8.5)); });
   // l'ouverture du cadre, en pixels (caméra centrée sur CX, -DY)
   const ppu=innerHeight/vh, cxp=innerWidth/2+(F5G.x-(CX-DX5))*ppu, cyp=innerHeight/2-(F5G.y+DY)*ppu, ow=(W-2*B)*ppu, oh=(H-2*B)*ppu, g=Math.max(6,B*ppu*.12);
-  const el=document.getElementById('info'); Object.assign(el.style,{left:(cxp-ow/2+g)+'px', top:(cyp-oh/2+g)+'px', width:(ow-2*g)+'px', height:(oh-2*g)+'px'}); }
+  const el=document.getElementById('info'); Object.assign(el.style,{left:(cxp-ow/2+g)+'px', top:(cyp-oh/2+g)+'px', width:(ow-2*g)+'px', height:(oh-2*g)+'px'}); F5G.ppu=ppu; F5G.ir={l:cxp-ow/2+g, t:cyp-oh/2+g, w:ow-2*g, h:oh-2*g}; }
 function layoutCans(){ const narrow=innerWidth/innerHeight<1; canRoot.position.set(narrow?-2.7:-1.45, narrow?-.9:0, narrow?-1.5:0); canRoot.scale.setScalar(narrow?.82:1); }
 
 /* état piloté par le scroll */
-const S = {spin:0, camZ:13, camY:2.6, look:0, tilt:.22, spread:1, ab:1, stack:0, lookX:0, camX:0, fr:0, rv:0, ph:0, nf:0, w5:0};
+const S = {spin:0, camZ:13, camY:2.6, look:0, tilt:.22, spread:1, ab:1, stack:0, lookX:0, camX:0, fr:0, rv:0, ph:0, nf:0, w5:0, sl:0};
 function size(){ const W=innerWidth, H=innerHeight; R.setSize(W,H,false); cam.aspect=W/H; cam.fov = W<700 ? 44 : 32; cam.updateProjectionMatrix(); }
 size(); layoutCans(); layoutFrame(); layoutBand(); layoutF5(); addEventListener('resize', ()=>{ size(); layoutCans(); layoutFrame(); layoutBand(); layoutF5(); });
 const mouse={x:0,y:0,tx:0,ty:0}; addEventListener('pointermove',e=>{mouse.tx=e.clientX/innerWidth-.5; mouse.ty=e.clientY/innerHeight-.5; PT.x=e.clientX; PT.y=e.clientY; PT.on=true;});
@@ -875,6 +884,8 @@ function loop(now){
   ring.rotation.z = mouse.x*-.06; ring.rotation.x = S.tilt*.4 + mouse.y*.05;
   const amp = reduce?0:1; ring.scale.setScalar(1 + kick*.035*amp);
   ring.children.forEach((m,i)=>{ const e=bands[i]*amp, a=i*Math.PI*2/NC, hz=HTL.z[i]; m.position.y = m.userData.y0*S.spread + (playing?0:Math.sin(idle*3+i)*.04) + e*.12 + HTL.y[i]; m.position.x=Math.sin(a)*hz; m.position.z=Math.cos(a)*hz; m.rotation.y=a+HTL.x[i]*.9; const r=1+e*.08+kick*.025; m.scale.set(r, 1+e*.28, r); });
+  // la carte de verre est entraînée avec les tissus pendant le travelling (elle file à droite, puis revient avec eux)
+  if(typeof cw!=='undefined' && F5G.ppu){ const off=(CX-S.camX-DX5*S.sl)*F5G.ppu; cw.style.translate = Math.abs(off)>.5 ? off.toFixed(1)+'px 0' : ''; }
   const pk=1-S.nf; cam.position.set(mouse.x*.6*(1-S.fr*.6)*pk + S.camX, S.camY - mouse.y*.3*(1-S.fr*.6)*pk, S.camZ); cam.lookAt(S.lookX + S.camX, S.look - mouse.y*.3*pk, Math.min(0, S.camZ - 2.5));
   const ab = S.ab*(1+Math.min(2,Math.abs(vel)*3) + kick*.6);
   let bsum=0; for(let i=0;i<NC;i++) bsum+=bands[i]; bsum/=NC;
@@ -1024,7 +1035,7 @@ function foldGeo(){ const a=MG.a, c=MG.c; if(!a||!c||!c.width) return; const s=a
   Object.assign(CR,{s, x:a.left-c.left*s, y:(a.top+a.height/2)-(c.top+c.height/2)*s}); }
 foldGeo(); document.fonts&&document.fonts.ready.then(()=>{ morphGeo(); foldGeo(); }); ScrollTrigger.addEventListener('refreshInit',()=>{ gsap.set(cw,{x:0,y:0,scale:1}); morphGeo(); foldGeo(); layoutF5(); });
 const narrowV=()=>innerWidth/innerHeight<1;
-gsap.set(info,{clipPath:'inset(50% 50% 50% 50% round 22px)'}); gsap.set(infoIn,{opacity:0});
+gsap.set(infoIn,{opacity:0});
 // l'ouverture des détails : un seul à la fois (repli si l'attribut name n'est pas géré)
 if(matchMedia('(max-width:900px)').matches) info.querySelector('details').open=false;   // sur téléphone, tout est replié : la carte tient dans le cadre
 info.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) info.querySelectorAll('details').forEach(o=>{ if(o!==d) o.open=false; }); }));
@@ -1032,21 +1043,32 @@ const tl5=gsap.timeline()
   .fromTo('#tC',{x:0, opacity:1, filter:'blur(0px)'},{x:300, opacity:0, filter:'blur(8px)', duration:.12, ease:'power1.in', immediateRender:false},0)
   // travelling : la caméra part vers la gauche, les tissus filent dans le même sens
   .fromTo(S,{camX:CX},{camX:CX-DX5, duration:.36, ease:'power2.inOut', immediateRender:false},.05)
-  // la carte son rétrécit et remonte se ranger à la place du module son du header
-  .fromTo(cw,{x:0, y:0, scale:1},{x:()=>CR.x, y:()=>CR.y, scale:()=>CR.s, duration:.16, ease:'expo.inOut', immediateRender:false},.01)
-  .fromTo(cw,{autoAlpha:1},{autoAlpha:0, duration:.05, ease:'power1.in', immediateRender:false},.12)
-  .fromTo(sndEl,{autoAlpha:0},{autoAlpha:1, duration:.05, immediateRender:false},.13)
+  // la bande reste d'abord sur place (elle file vers la droite à l'écran), puis rattrape la caméra
+  .fromTo(S,{sl:0},{sl:1, duration:.38, ease:'power1.in', immediateRender:false},.05)
+  // la toile rose de la scène 3 sort par la droite, comme la toile bleue était sortie par la gauche
+  .fromTo('#m3',{xPercent:0},{xPercent:160, duration:.3, ease:'power2.inOut', immediateRender:false},.05)
+  .fromTo('#m3',{opacity:1},{opacity:0, duration:.08, immediateRender:false},.27)
+  // la caméra tourne un peu la tête vers la gauche pendant le travelling
+  .fromTo(S,{lookX:0},{lookX:-2.2, duration:.18, ease:'sine.out', immediateRender:false},.05)
+  .fromTo(S,{lookX:-2.2},{lookX:0, duration:.2, ease:'sine.inOut', immediateRender:false},.23)
+  // la carte son se vide, son verre glisse avec le travelling et devient la carte des infos au centre du cadre ; le lecteur revient dans le header
+  .to([cardIn,cardH,cardEq],{opacity:0, duration:.05, ease:'power1.in'},0)
+  .to(card,{autoAlpha:0, duration:.01},.05)
+  .to(mph,{x:()=>F5G.ir.l, y:()=>F5G.ir.t, width:()=>F5G.ir.w, height:()=>F5G.ir.h, borderRadius:22, duration:.4, ease:'power3.inOut'},.06)
+  .fromTo(sndEl,{autoAlpha:0},{autoAlpha:1, duration:.05, immediateRender:false},.08)
   .fromTo(S,{nf:0},{nf:1, duration:.3, ease:'sine.inOut', immediateRender:false},.04);
 wave(tl5, L[4], cIn, cOut, .04);
 // la bande remonte du centre vers les bords, comme elle était descendue
-F5.forEach((o,i)=>{ const sl=i<NC/2?NC/2-1-i:NC+NC/2-1-i, d=Math.abs(sl-(NC-1)/2); tl5.fromTo(o,{v:0},{v:1, duration:.34, ease:'none', immediateRender:false}, .05+sl*.003); });
+F5.forEach((o,i)=>tl5.fromTo(o,{v:0},{v:1, duration:.2, ease:'none', immediateRender:false}, .3+F5G.del[i]*.014));
 wave(tl5, L[5], cPre, cIn, .2, .004, .06);
-tl5.fromTo('#tD blockquote',{opacity:0, y:20, filter:'blur(8px)'},{opacity:1, y:0, filter:'blur(0px)', duration:.06, immediateRender:false},.3)
+tl5.fromTo('#tD blockquote',{opacity:0, x:-160, filter:'blur(8px)'},{opacity:1, x:0, filter:'blur(0px)', duration:.06, immediateRender:false},.3)
    // une vague fait respirer le cadre une fois fermé
-   .fromTo(S,{w5:0},{w5:1, duration:.12, ease:'none', immediateRender:false},.4)
+   .fromTo(S,{w5:0},{w5:1, duration:.12, ease:'none', immediateRender:false},.5)
    // le vide du cadre s'ouvre en carte de verre
-   .fromTo(info,{autoAlpha:0, clipPath:'inset(50% 50% 50% 50% round 22px)'},{autoAlpha:1, clipPath:'inset(0% 0% 0% 0% round 22px)', duration:.14, ease:'expo.inOut', immediateRender:false},.52)
-   .fromTo(infoIn,{opacity:0, y:16, filter:'blur(6px)'},{opacity:1, y:0, filter:'blur(0px)', duration:.05, stagger:.012, immediateRender:false},.6)
+   // le verre sombre s'éclaircit : la carte des infos apparaît par fondu à la même place
+   .fromTo(info,{autoAlpha:0},{autoAlpha:1, duration:.08, ease:'sine.inOut', immediateRender:false},.46)
+   .to(mph,{opacity:0, duration:.06},.52)
+   .fromTo(infoIn,{opacity:0, y:16, filter:'blur(6px)'},{opacity:1, y:0, filter:'blur(0px)', duration:.05, stagger:.012, immediateRender:false},.54)
    // sur téléphone, la citation laisse la place à la carte
    .fromTo('#tD',{opacity:1},{opacity:()=>narrowV()?0:1, duration:.04, immediateRender:false},.42)
    .to({},{duration:.001},.999);
